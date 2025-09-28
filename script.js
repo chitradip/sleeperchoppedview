@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const weekSelect = document.getElementById('weekSelect');
   const pointsTableBody = document.querySelector('#pointsTable tbody');
   const leagueHeading = document.getElementById('leagueHeading');
+  const refreshBtn = document.getElementById('refreshBtn');
 
   // Additional references (no sorting header click listeners anymore)
   const pointsHeader = document.getElementById('pointsHeader');
@@ -177,6 +178,21 @@ document.addEventListener('DOMContentLoaded', () => {
   // When the week changes, update the points table for the selected league
   weekSelect.addEventListener('change', () => {
     if (selectedLeagueId) {
+      displayPoints();
+    }
+  });
+
+  // Refresh button handler
+  refreshBtn.addEventListener('click', () => {
+    if (selectedLeagueId) {
+      const week = parseInt(weekSelect.value, 10);
+      const season = currentSeason;
+      const key = `${season}-${week}`;
+      // Clear the projections cache for this week
+      if (projectionsCache[key]) {
+        delete projectionsCache[key];
+      }
+      // Re-fetch and display the points
       displayPoints();
     }
   });
