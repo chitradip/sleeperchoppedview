@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sleeper League Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Sleeper Chopped View</h1>
+    <p>
+      Enter your Sleeper username below to find your leagues for the current
+      season.
+    </p>
+  </header>
+  <main>
+    <div class="input-container">
+      <label for="username">Username:</label>
+      <input
+        type="text"
+        id="username"
+        placeholder="e.g. sleeperuser"
+        autocomplete="off"
+      />
+      <button id="fetchLeaguesBtn">Get Leagues</button>
+    </div>
+    <div id="error" class="error" hidden></div>
+    <div id="loading" class="loading" hidden>Loading…</div>
+    <!-- Section to list the user's leagues -->
+    <section id="leagueSection" hidden>
+      <h2>Your Leagues</h2>
+      <ul id="leaguesList"></ul>
+    </section>
+    <!-- Section to display weekly points for a selected league -->
+    <section id="matchupSection" hidden>
+      <h2 id="leagueHeading">Weekly Points</h2>
+      <div class="week-selector">
+        <label for="weekSelect">Week:</label>
+        <input
+          type="number"
+          id="weekSelect"
+          min="1"
+          max="18"
+          value="1"
+        />
+      </div>
+      <table id="pointsTable">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Team Name</th>
+            <th>Owner</th>
+            <!-- Make the points column sortable by giving it an id -->
+            <th id="pointsHeader">Points</th>
+            <th id="projectedHeader">Projected</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+  <footer>
+    <p>
+      Built with the <a href="https://docs.sleeper.com" target="_blank">Sleeper
+      API</a>. No authentication required, but please be kind and don't hammer
+      their servers.
+    </p>
+  </footer>
+</body>
+</html>

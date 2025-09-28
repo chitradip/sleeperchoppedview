@@ -1,0 +1,194 @@
+/*
+  Basic styling for the Sleeper League Analyzer. We keep things simple and
+  responsive so that it looks decent on both desktop and mobile devices. Feel
+  free to adjust the colors and fonts to suit your own taste; this is just a
+  starting point.
+*/
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+header {
+  background-color: #3a3f44;
+  color: #fff;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: 2rem;
+}
+
+main {
+  padding: 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.input-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.input-container label {
+  font-weight: bold;
+}
+
+.input-container input {
+  flex: 1 1 200px;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.input-container button {
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  color: #fff;
+  background-color: #3a3f44;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.input-container button:hover {
+  background-color: #52585e;
+}
+
+.loading {
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.error {
+  color: #d8000c;
+  background-color: #ffbaba;
+  border: 1px solid #d8000c;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+}
+
+/* Hide the error completely when the hidden attribute is set */
+.error[hidden] {
+  display: none !important;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border: 1px solid #ddd;
+}
+
+th, td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #f0f0f0;
+  font-weight: bold;
+}
+
+/* Make the points column header look clickable when sorting */
+/* Headers: not sortable anymore */
+#pointsHeader,
+#projectedHeader {
+  cursor: default;
+  user-select: none;
+}
+
+/* Clear any sort arrow indicators (unused) */
+#pointsHeader.sort-asc::after,
+#pointsHeader.sort-desc::after,
+#projectedHeader.sort-asc::after,
+#projectedHeader.sort-desc::after {
+  content: '';
+}
+
+/* Highlight for the cut-line team (the fully played team with the lowest points) */
+.cut-line {
+  background-color: #ffe5e5 !important; /* light red background */
+  color: #8b0000; /* dark red text */
+  font-weight: bold;
+}
+
+/* Highlight for at-risk teams (those with fewer points than the cut-line and lowest projections) */
+.at-risk {
+  background-color: #fff6d5 !important; /* light yellow background */
+  color: #946200; /* dark yellow/brown text */
+  font-weight: bold;
+}
+
+tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+@media (max-width: 600px) {
+  th, td {
+    font-size: 0.875rem;
+    padding: 0.5rem;
+  }
+  header h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Styles for the list of leagues */
+#leaguesList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#leaguesList li {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#leaguesList li:hover {
+  background-color: #f9f9f9;
+}
+
+/* Indicate the selected league */
+#leaguesList li.active {
+  background-color: #e8f0fe;
+  border-color: #8ab4f8;
+}
+
+/* Week selector styling */
+.week-selector {
+  margin-bottom: 1rem;
+}
+
+.week-selector label {
+  font-weight: bold;
+  margin-right: 0.5rem;
+}
+
+.week-selector input {
+  width: 4rem;
+  padding: 0.3rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
