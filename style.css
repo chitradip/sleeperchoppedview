@@ -106,19 +106,30 @@ th {
 }
 
 /* Make the points column header look clickable when sorting */
-/* Headers: not sortable anymore */
 #pointsHeader,
 #projectedHeader {
-  cursor: default;
+  cursor: pointer;
   user-select: none;
 }
 
-/* Clear any sort arrow indicators (unused) */
-#pointsHeader.sort-asc::after,
-#pointsHeader.sort-desc::after,
-#projectedHeader.sort-asc::after,
-#projectedHeader.sort-desc::after {
-  content: '';
+.sort-arrow {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-left: 5px;
+  vertical-align: middle;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+}
+
+#pointsHeader.sort-asc .sort-arrow,
+#projectedHeader.sort-asc .sort-arrow {
+  border-bottom: 4px solid #333;
+}
+
+#pointsHeader.sort-desc .sort-arrow,
+#projectedHeader.sort-desc .sort-arrow {
+  border-top: 4px solid #333;
 }
 
 /* Highlight for the cut-line team (the fully played team with the lowest points) */

@@ -17,8 +17,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const leagueHeading = document.getElementById('leagueHeading');
   const refreshBtn = document.getElementById('refreshBtn');
 
-  // Additional references (no sorting header click listeners anymore)
+  // Sorting headers
   const pointsHeader = document.getElementById('pointsHeader');
+  const projectedHeader = document.getElementById('projectedHeader');
 
   // State for results and caching
   // currentTeamResults holds the array of team objects with actual and projected points
@@ -33,6 +34,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentWeek = 1;
   let selectedLeagueId = null;
   let selectedLeagueName = '';
+  let sortColumn = 'points'; // 'points' or 'projected'
+  let sortDirection = 'asc'; // 'asc' or 'desc'
 
   // Reset display to initial state
   function resetDisplay() {
@@ -43,8 +46,6 @@ document.addEventListener('DOMContentLoaded', () => {
     loadingDiv.hidden = true;
     leaguesList.innerHTML = '';
     pointsTableBody.innerHTML = '';
-    // Also remove active styling from league items
-    // Reset stored results
     currentTeamResults = [];
   }
 
@@ -95,7 +96,6 @@ document.addEventListener('DOMContentLoaded', () => {
       scheduleCache[season] = data;
       return data;
     } catch (err) {
-      // On error, cache empty array to avoid repeated fetch attempts
       scheduleCache[season] = [];
       return [];
     }
@@ -197,19 +197,62 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // No click handlers on headers – sorting is fixed by projected points ascending
+  // Click handlers for sorting
+  pointsHeader.addEventListener('click', () => {
+    if (sortColumn === 'points') {
+      sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+    } else {
+      sortColumn = 'points';
+      sortDirection = 'asc';
+    }
+    renderTable();
+  });
 
-  // Render the currentTeamResults table based on the sort order
+  projectedHeader.addEventListener('click', () => {
+    if (sortColumn === 'projected') {
+      sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+    } else {
+      sortColumn = 'projected';
+      sortDirection = 'asc';
+    }
+    renderTable();
+  });
+
+  // Render the table based on the current sort order
   function renderTable() {
     if (!currentTeamResults || currentTeamResults.length === 0) {
       pointsTableBody.innerHTML = '';
       return;
     }
-    // Data is already sorted by projected ascending and filtered
-    // Clear existing rows
+
+    // Create a copy to sort for display, preserving the original for highlighting
+    const displayData = [...currentTeamResults];
+
+    // Sort based on current sort state
+    displayData.sort((a, b) => {
+      const valA = a[sortColumn];
+      const valB = b[sortColumn];
+      if (valA < valB) {
+        return sortDirection === 'asc' ? -1 : 1;
+      }
+      if (valA > valB) {
+        return sortDirection === 'asc' ? 1 : -1;
+      }
+      return 0;
+    });
+
     pointsTableBody.innerHTML = '';
-    // Populate rows
-    currentTeamResults.forEach((team, idx) => {
+
+    // Update header classes for sort arrows
+    pointsHeader.classList.remove('sort-asc', 'sort-desc');
+    projectedHeader.classList.remove('sort-asc', 'sort-desc');
+    if (sortColumn === 'points') {
+      pointsHeader.classList.add(`sort-${sortDirection}`);
+    } else {
+      projectedHeader.classList.add(`sort-${sortDirection}`);
+    }
+
+    displayData.forEach((team, idx) => {
       const tr = document.createElement('tr');
       // Apply cut-line or at-risk classes
       if (team.highlight) {
@@ -466,7 +509,9 @@ document.addEventListener('DOMContentLoaded', () => {
       // Hide loading and show matchup section
       loadingDiv.hidden = true;
       matchupSection.hidden = false;
-      // Render table
+      // Set default sort before first render
+      sortColumn = 'points';
+      sortDirection = 'asc';
       renderTable();
     } catch (err) {
       loadingDiv.hidden = true;
